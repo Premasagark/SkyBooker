@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 
-const mongoURI = process.env.MONGODB_URL || "mongodb://localhost:27017/flightBookingDB";
+const mongoURI =
+  process.env.MONGODB_URL || "mongodb://localhost:27017/flightBookingDB";
 export const connectDB = async () => {
     try {
         await mongoose.connect(mongoURI, {

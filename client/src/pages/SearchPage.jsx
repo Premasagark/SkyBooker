@@ -90,7 +90,7 @@ const SearchPage = () => {
       {/* Search Box */}
       <div className="mx-2 mt-8 p-6 bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 shadow-xl">
         {/* Return checkbox */}
-        <div className="mb-4 flex items-center text-white gap-2">
+        <div className="mb-4 flex items-center text-gray-800 gap-2">
           <input
             type="checkbox"
             className="accent-blue-500 w-5 h-5"
@@ -103,7 +103,7 @@ const SearchPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
           {/* Departure */}
           <div className="relative">
-            <label className="text-sm text-gray-200 mb-1 block">
+            <label className="text-sm text-gray-800 font-bold mb-1 block">
               Departure City
             </label>
             <select
@@ -131,7 +131,7 @@ const SearchPage = () => {
 
           {/* Destination */}
           <div className="relative">
-            <label className="text-sm text-gray-200 mb-1 block">
+            <label className="text-sm text-gray-800 font-bold mb-1 block">
               Destination City
             </label>
             <select
@@ -159,7 +159,7 @@ const SearchPage = () => {
 
           {/* Journey date */}
           <div className="relative">
-            <label className="text-sm text-gray-200 mb-1 block">
+            <label className="text-sm ttext-gray-800 font-bold mb-1 block">
               Journey Date
             </label>
             <input
@@ -173,7 +173,7 @@ const SearchPage = () => {
           {/* Return date */}
           {checkBox && (
             <div className="relative">
-              <label className="text-sm text-gray-200 mb-1 block">
+              <label className="text-sm text-gray-800 font-bold mb-1 block">
                 Return Date
               </label>
               <input
@@ -218,7 +218,7 @@ const SearchPage = () => {
             ).map((Flight) => (
               <div
                 key={Flight._id}
-                className="bg-white p-5 rounded-2xl shadow-lg border border-gray-100 flex justify-between items-center"
+                className="bg-white p-5! rounded-2xl shadow-lg border border-gray-100 flex justify-between items-center"
               >
                 <div>
                   <p className="font-bold text-lg">{Flight.flightName}</p>

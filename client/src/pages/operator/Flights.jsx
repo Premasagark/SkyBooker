@@ -45,71 +45,72 @@ const Flights = () => {
       {userData ? (
         <>
           {userData.approval === "not-approved" ? (
-            <div className="notApproved-box">
-              <h3>Approval Required!!</h3>
-              <p>
-                Your application is under processing. It needs an approval from
-                the administrator. Kindly please be patience!!
+            <div className="p-6 bg-yellow-50 border border-yellow-300 rounded-xl shadow text-center max-w-2xl mx-auto mt-8">
+              <h3 className="text-xl font-semibold text-yellow-700">
+                Approval Required
+              </h3>
+              <p className="mt-2 text-gray-700">
+                Your application is under review. Approval from the
+                administrator is required. Please wait patiently.
               </p>
             </div>
           ) : userData.approval === "approved" ? (
             <>
-              <h1 className="text-2xl font-semibold text-blue-600">
+              <h1 className="text-2xl font-bold text-blue-600 mb-4">
                 All Flights
               </h1>
 
-              <div className="m-2 p-2 grid grid-cols-2 gap-4 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-2">
                 {flights
                   .filter((flight) => flight.flightName === userData?.username)
                   .map((Flight) => {
                     return (
                       <div
-                        className="relative shadow-2xs bg-white  border border-black/20  rounded-md p-4 px-8 mx-auto min-w-120"
                         key={Flight._id}
+                        className="bg-white border border-gray-200 rounded-2xl shadow-md p-5 transition hover:shadow-xl"
                       >
-                        <p>
-                          <b>id:</b> {Flight._id}
+                        <p className="text-gray-600 text-sm mb-2">
+                          <b>ID:</b> {Flight._id}
                         </p>
-                        <span>
+
+                        <div className="space-y-2 text-gray-800">
                           <p>
-                            <b>Flight Id:</b> {Flight.flightId}
+                            <b>Flight ID:</b> {Flight.flightId}
                           </p>
                           <p>
-                            <b>Flight name:</b> {Flight.flightName}
+                            <b>Flight Name:</b> {Flight.flightName}
                           </p>
-                        </span>
-                        <span>
+
                           <p>
-                            <b>Starting station:</b> {Flight.origin}
+                            <b>Origin:</b> {Flight.origin}
                           </p>
                           <p>
-                            <b>Departure time:</b> {Flight.departureTime}
+                            <b>Departure:</b> {Flight.departureTime}
                           </p>
-                        </span>
-                        <span>
+
                           <p>
                             <b>Destination:</b> {Flight.destination}
                           </p>
                           <p>
-                            <b>Arrival time:</b> {Flight.arrivalTime}
+                            <b>Arrival:</b> {Flight.arrivalTime}
                           </p>
-                        </span>
-                        <span>
+
                           <p>
-                            <b>Base price:</b> {Flight.basePrice}
+                            <b>Base Price:</b> ₹{Flight.basePrice}
                           </p>
                           <p>
-                            <b>Total seats:</b> {Flight.totalSeats}
+                            <b>Total Seats:</b> {Flight.totalSeats}
                           </p>
-                        </span>
-                        <div className="absolute bottom-2 right-2">
+                        </div>
+
+                        <div className="flex justify-end mt-4">
                           <button
-                            className="btn"
                             onClick={() =>
                               navigate(`/edit-flight/${Flight._id}`)
                             }
+                            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
                           >
-                            Edit details
+                            Edit Details
                           </button>
                         </div>
                       </div>

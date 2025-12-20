@@ -109,179 +109,163 @@ const BookFlight = () => {
   };
 
   return (
-    <div className="page">
-      <div className="p-6 mt-10 flex flex-col gap-2 w-6/8 mx-auto bg-white rounded-2xl shadow-2xs border-2 border-black/20">
-      <h2 className="text-2xl text-center font-semibold text-blue-600">Book ticket</h2>
-        <span className="inline-flex justify-between  gap-4">
-          <p>
-            <b>Flight Name: </b> {flightName}
-          </p>
-          <p className="w-50">
-            <b>Flight No: </b> {flightId}
-          </p>
-        </span>
-          <p>
-            <b>Base price: </b> {basePrice}
-          </p>
+    <div className="page flex justify-center py-10">
+      <div className="w-full max-w-4xl bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+        {/* Header */}
+        <h2 className="text-3xl font-bold text-center text-blue-600 mb-6">
+          Book Flight Ticket
+        </h2>
 
-        <span className="inline-flex gap-10">
-          <div className="relative grow mb-3 ">
+        {/* Flight info */}
+        <div className="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-100">
+          <div className="flex justify-between text-lg font-semibold">
+            <p>
+              Flight: <span className="font-normal">{flightName}</span>
+            </p>
+            <p>
+              Flight No: <span className="font-normal">{flightId}</span>
+            </p>
+          </div>
+          <p className="mt-2 text-gray-700">
+            Base Price: <b>{basePrice}</b>
+          </p>
+        </div>
+
+        {/* Inputs */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Email */}
+          <div className="relative">
             <input
               type="email"
-              className="px-4 py-2 w-full text-md border-2 border-gray-300/80 rounded-xl peer"
-              id="floatingInputemail"
+              className="px-4 py-3 w-full border-2 border-gray-300 rounded-xl peer"
+              id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
             <label
-              htmlFor="floatingInputemail"
-              className="inline-flex  items-center absolute text-sm text-body duration-300 transform
-               -translate-y-4  scale-75 top-2 z-10 origin-left bg-neutral-primary px-2 peer-focus:px-2 
-               peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 
-               peer-placeholder-shown: peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 
-               peer-focus:-translate-y-4 peer-focus:translate-x-2 rtl:peer-focus:translate-x-1/4 
-               rtl:peer-focus:left-auto start-1"
+              htmlFor="email"
+              className="absolute left-3 top-1 text-sm bg-white px-1 text-gray-600
+            transition-all peer-focus:text-blue-600 peer-focus:-translate-y-2 peer-focus:scale-90"
             >
               Email
             </label>
           </div>
-          <div className="relative mb-3">
+
+          {/* Mobile */}
+          <div className="relative">
             <input
-              type="number" minLength={10} maxLength={10}
-              className="px-4 py-2 w-full min-w-70 text-md border-2 border-gray-300/80 rounded-xl peer"
-              id="floatingInputmobile"
+              type="number"
+              className="px-4 py-3 w-full border-2 border-gray-300 rounded-xl peer"
+              id="mobile"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
             />
             <label
-              htmlFor="floatingInputmobile"
-              className="inline-flex  items-center absolute text-sm text-body duration-300 transform
-               -translate-y-4  scale-75 top-2 z-10 origin-left bg-neutral-primary px-2 peer-focus:px-2 
-               peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 
-               peer-placeholder-shown: peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 
-               peer-focus:-translate-y-4 peer-focus:translate-x-2 rtl:peer-focus:translate-x-1/4 
-               rtl:peer-focus:left-auto start-1"
+              htmlFor="mobile"
+              className="absolute left-3 top-1 text-sm bg-white px-1 text-gray-600
+            transition-all peer-focus:text-blue-600 peer-focus:-translate-y-2 peer-focus:scale-90"
             >
               Mobile
             </label>
           </div>
-        </span>
-        <span className="inline-flex gap-6 justify-between items-center">
-          <div className="relative h-[67.2px]">
-            <div className="form-floating h-[67.2px] mb-3">
-              <input
-                type="number"
-                className="border-2 h-full border-black/20 rounded-md px-4 p-2"
-                id="floatingInputreturnDate"
-                value={numberOfPassengers}
-                onChange={handlePassengerChange}
-              />
-              <label
-                htmlFor="floatingInputreturnDate"
-                className="inline-flex  items-center absolute text-sm text-body duration-300 transform
-               -translate-y-4  scale-90 top-2 z-10 origin-left bg-neutral-primary px-2 peer-focus:px-2 
-               peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 
-               peer-placeholder-shown: peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-90 
-               peer-focus:-translate-y-4 peer-focus:translate-x-2 rtl:peer-focus:translate-x-1/4 
-               rtl:peer-focus:left-auto start-1"
-              >
-                No of passengers
-              </label>
-            </div>
+
+          {/* Passenger count */}
+          <div className="relative">
+            <input
+              type="number"
+              className="px-4 py-3 w-full border-2 border-gray-300 rounded-xl peer"
+              id="passengers"
+              value={numberOfPassengers}
+              onChange={handlePassengerChange}
+            />
+            <label
+              htmlFor="passengers"
+              className="absolute left-3 top-1 text-sm bg-white px-1 text-gray-600
+            transition-all peer-focus:text-blue-600 peer-focus:-translate-y-2 peer-focus:scale-90"
+            >
+              No. of Passengers
+            </label>
           </div>
-          <div className="relative ">
+
+          {/* Journey date */}
+          <div className="relative">
             <input
               type="date"
-              className="bg-white rounded-lg p-4 pt-6 border-2 border-black/20 w-full"
-              id="floatingInputreturnDate"
+              className="px-4 py-3 w-full border-2 border-gray-300 rounded-xl"
+              id="journeyDate"
               value={journeyDate}
               onChange={(e) => setJourneyDate(e.target.value)}
             />
-            <label
-              htmlFor="floatingInputreturnDate"
-              className="absolute top-0 text-sm left-2"
-            >
-              Journey date
+            <label className="absolute left-3 -top-2 text-sm bg-white px-1 text-gray-600">
+              Journey Date
             </label>
           </div>
-          <div className="relative border-2 border-black/20 rounded-lg h-fit">
+
+          {/* Seat class */}
+          <div className="relative">
             <select
-              className="bg-white rounded-lg p-4 pt-6"
-              defaultValue=""
-              aria-label=".form-select-sm example"
+              className="px-4 py-3 w-full border-2 border-gray-300 rounded-xl"
               value={coachType}
               onChange={(e) => setCoachType(e.target.value)}
             >
               <option value="" disabled>
-                Select
+                Select Seat Class
               </option>
-              <option value="economy">Economy class</option>
+              <option value="economy">Economy</option>
               <option value="premium-economy">Premium Economy</option>
-              <option value="business">Business class</option>
-              <option value="first-class">First class</option>
+              <option value="business">Business</option>
+              <option value="first-class">First Class</option>
             </select>
-            <label
-              htmlFor="floatingSelect"
-              className="absolute top-0 text-sm left-2"
-            >
+            <label className="absolute left-3 -top-2 text-sm bg-white px-1 text-gray-600">
               Seat Class
             </label>
           </div>
-        </span>
+        </div>
 
-        <div className="new-passengers">
+        {/* Passenger forms */}
+        <div className="mt-8">
           {Array.from({ length: numberOfPassengers }).map((_, index) => (
-            <div className="new-passenger" key={index}>
-              <h4>Passenger {index + 1}</h4>
-              <div className="new-passenger-inputs">
-                <div className="relative mb-3">
+            <div className="p-4 mb-4 border rounded-xl bg-gray-50" key={index}>
+              <h4 className="text-lg font-semibold mb-3">
+                Passenger {index + 1}
+              </h4>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Passenger Name */}
+                <div className="relative">
                   <input
                     type="text"
-                    className="px-4 py-2 w-full text-md border-2 border-gray-300/80 rounded-xl peer"
-                    id="floatingInputpassengerName"
+                    className="px-4 py-3 w-full border-2 border-gray-300 rounded-xl peer"
                     value={passengerDetails[index]?.name || ""}
-                    onChange={(event) =>
+                    onChange={(e) =>
                       handlePassengerDetailsChange(
                         index,
                         "name",
-                        event.target.value || ""
+                        e.target.value
                       )
                     }
                   />
                   <label
-                    htmlFor="floatingInputpassengerName"
-                    className="inline-flex  items-center absolute text-sm text-body duration-300 transform
-               -translate-y-4  scale-75 top-2 z-10 origin-left bg-neutral-primary px-2 peer-focus:px-2 
-               peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 
-               peer-placeholder-shown: peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 
-               peer-focus:-translate-y-4 peer-focus:translate-x-2 rtl:peer-focus:translate-x-1/4 
-               rtl:peer-focus:left-auto start-1"
+                    className="absolute left-3 top-1 text-sm bg-white px-1 text-gray-600
+                  transition-all peer-focus:text-blue-600 peer-focus:-translate-y-2 peer-focus:scale-90"
                   >
                     Name
                   </label>
                 </div>
-                <div className="relative mb-3">
+
+                {/* Passenger Age */}
+                <div className="relative">
                   <input
                     type="number"
-                    className="px-4 py-2 w-full text-md border-2 border-gray-300/80 rounded-xl peer"
-                    id="floatingInputpassengerAge"
+                    className="px-4 py-3 w-full border-2 border-gray-300 rounded-xl peer"
                     value={passengerDetails[index]?.age || ""}
-                    onChange={(event) =>
-                      handlePassengerDetailsChange(
-                        index,
-                        "age",
-                        Number(event.target.value) || ""
-                      )
+                    onChange={(e) =>
+                      handlePassengerDetailsChange(index, "age", e.target.value)
                     }
                   />
                   <label
-                    htmlFor="floatingInputpassengerAge"
-                    className="inline-flex  items-center absolute text-sm text-body duration-300 transform
-               -translate-y-4  scale-75 top-2 z-10 origin-left bg-neutral-primary px-2 peer-focus:px-2 
-               peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 
-               peer-placeholder-shown: peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 
-               peer-focus:-translate-y-4 peer-focus:translate-x-2 rtl:peer-focus:translate-x-1/4 
-               rtl:peer-focus:left-auto start-1"
+                    className="absolute left-3 top-1 text-sm bg-white px-1 text-gray-600
+                  transition-all peer-focus:text-blue-600 peer-focus:-translate-y-2 peer-focus:scale-90"
                   >
                     Age
                   </label>
@@ -291,11 +275,17 @@ const BookFlight = () => {
           ))}
         </div>
 
-        <h6>
-          <b>Total price</b>: {totalPrice}
-        </h6>
-        <button className="btn col-span-3 w-2/8 mx-auto" onClick={bookFlight}>
-          Book now
+        {/* Total price */}
+        <p className="text-2xl font-bold mt-6 text-center text-green-600">
+          Total Price: ₹{totalPrice}
+        </p>
+
+        {/* Button */}
+        <button
+          className="mt-6 w-full py-3 bg-blue-600 hover:bg-blue-700 transition text-white rounded-xl text-lg font-semibold"
+          onClick={bookFlight}
+        >
+          Book Now
         </button>
       </div>
     </div>

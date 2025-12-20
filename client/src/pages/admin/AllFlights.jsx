@@ -19,53 +19,60 @@ const AllFlights = () => {
 
   return (
     <div className="page">
-      <h1 className="text-2xl font-semibold text-blue-600">All Flights</h1>
+      <h1 className="text-3xl font-bold text-blue-600 mb-4">All Flights</h1>
 
-      <div className="m-2 p-2 grid grid-cols-2 gap-4 items-center ">
-        {flights.map((Flight) => {
-          return (
-            <div
-              className="shadow-2xs bg-white  border border-black/20  rounded-md p-4 px-8 mx-auto min-w-120 "
-              key={Flight._id}
-            >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-3">
+        {flights.map((Flight) => (
+          <div
+            key={Flight._id}
+            className="bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl transition p-5 text-gray-700"
+          >
+            {/* Flight ID */}
+            <p className="text-sm text-gray-600 mb-2">
+              <span className="font-semibold text-blue-700">ID:</span>{" "}
+              {Flight._id}
+            </p>
+
+            {/* Main fields */}
+            <div className="space-y-2 text-sm">
               <p>
-                <b>id:</b> {Flight._id}
+                <b className="text-blue-700">Flight ID:</b> {Flight.flightId}
               </p>
-              <span>
+
+              <p>
+                <b className="text-blue-700">Flight Name:</b>{" "}
+                {Flight.flightName}
+              </p>
+
+              <div className="grid grid-cols-2 gap-3">
                 <p>
-                  <b>Flight Id:</b> {Flight.flightId}
+                  <b className="text-blue-700">Origin:</b> {Flight.origin}
                 </p>
                 <p>
-                  <b>Flight name:</b> {Flight.flightName}
+                  <b className="text-blue-700">Departure:</b>{" "}
+                  {Flight.departureTime}
                 </p>
-              </span>
-              <span>
+
                 <p>
-                  <b>Starting station:</b> {Flight.origin}
-                </p>
-                <p>
-                  <b>Departure time:</b> {Flight.departureTime}
-                </p>
-              </span>
-              <span>
-                <p>
-                  <b>Destination:</b> {Flight.destination}
+                  <b className="text-blue-700">Destination:</b>{" "}
+                  {Flight.destination}
                 </p>
                 <p>
-                  <b>Arrival time:</b> {Flight.arrivalTime}
+                  <b className="text-blue-700">Arrival:</b> {Flight.arrivalTime}
                 </p>
-              </span>
-              <span>
-                <p>
-                  <b>Base price:</b> {Flight.basePrice}
-                </p>
-                <p>
-                  <b>Total seats:</b> {Flight.totalSeats}
-                </p>
-              </span>
+              </div>
+
+              <p>
+                <b className="text-blue-700">Base Price:</b> {Flight.basePrice}
+              </p>
+
+              <p>
+                <b className="text-blue-700">Total Seats:</b>{" "}
+                {Flight.totalSeats}
+              </p>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </div>
   );

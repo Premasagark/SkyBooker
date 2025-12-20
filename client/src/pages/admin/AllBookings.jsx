@@ -27,108 +27,105 @@ const AllBookings = () => {
 
   return (
     <div className="page">
-      <h1 className="text-2xl font-semibold grid grid-cols-2 text-blue-600">
-        Bookings
-      </h1>
+      <h1 className="text-3xl font-bold text-blue-600 mb-4">All Bookings</h1>
 
-      <div className="p-2 m-2 grid grid-cols-2 gap-2">
-        {bookings.map((booking) => {
-          return (
-            <div
-              className="border-2 border-black/20 max-w-200 p-4 gap-2 rounded-xl  bg-white shadow-2xl text-blue-500"
-              key={booking._id}
-            >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-2">
+        {bookings.map((booking) => (
+          <div
+            key={booking._id}
+            className="bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-xl transition p-5 text-gray-700"
+          >
+            {/* Booking ID */}
+            <p className="text-sm text-gray-600 mb-2">
+              <span className="font-semibold text-blue-700">Booking ID:</span>{" "}
+              {booking._id}
+            </p>
+
+            {/* Two-column layout */}
+            <div className="grid grid-cols-2 gap-3 text-sm">
               <p>
-                <b>Booking ID:</b> {booking._id}
+                <b className="text-blue-700">Mobile:</b> {booking.mobile}
               </p>
-              <div className="grid grid-cols-2 gap-1 mb-2">
-                <p>
-                  <b>Mobile:</b> {booking.mobile}
-                </p>
-                <p>
-                  <b>Email:</b> {booking.email}
-                </p>
+              <p>
+                <b className="text-blue-700">Email:</b> {booking.email}
+              </p>
 
-                <p>
-                  <b>Flight Id:</b> {booking.flightId}
-                </p>
-                <p>
-                  <b>Flight name:</b> {booking.flightName}
-                </p>
+              <p>
+                <b className="text-blue-700">Flight Id:</b> {booking.flightId}
+              </p>
+              <p>
+                <b className="text-blue-700">Flight Name:</b>{" "}
+                {booking.flightName}
+              </p>
 
-                <p>
-                  <b>On-boarding:</b> {booking.departure}
-                </p>
-                <p>
-                  <b>Destination:</b> {booking.destination}
-                </p>
+              <p>
+                <b className="text-blue-700">From:</b> {booking.departure}
+              </p>
+              <p>
+                <b className="text-blue-700">To:</b> {booking.destination}
+              </p>
 
-                <span className="col-span-2">
-                  <div>
-                    <p>
-                      <b>Passengers:</b>
-                    </p>
-                    <ol className="pl-8 list-decimal">
-                      {booking.passengers.map((passenger, i) => {
-                        return (
-                          <li key={i}>
-                            <p>
-                              <b>Name:</b> {passenger.name}, <b>Age:</b>{" "}
-                              {passenger.age}
-                            </p>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  </div>
-                  {booking.bookingStatus === "confirmed" ? (
-                    <p>
-                      <b>Seats:</b> {booking.seats}
-                    </p>
-                  ) : (
-                    ""
-                  )}
-                </span>
-
-                <p>
-                  <b>Booking date:</b> {booking.bookingDate.slice(0, 10)}
-                </p>
-                <p>
-                  <b>Journey date:</b> {booking.journeyDate.slice(0, 10)}
-                </p>
-
-                <p>
-                  <b>Journey Time:</b> {booking.journeyTime}
-                </p>
-                <p>
-                  <b>Total price:</b> {booking.totalPrice}
-                </p>
-
-                {booking.bookingStatus === "cancelled" ? (
-                  <p className="text-red-500">
-                    <b>Booking status:</b> {booking.bookingStatus}
-                  </p>
-                ) : (
-                  <p>
-                    <b>Booking status:</b> {booking.bookingStatus}
-                  </p>
-                )}
-                {booking.bookingStatus === "confirmed" ? (
-                  <div className="inline-flex justify-end">
-                    <button
-                      className="btn mt-2 bg-red-400 hover:bg-600 "
-                      onClick={() => cancelTicket(booking._id)}
-                    >
-                      Cancel Ticket
-                    </button>
-                  </div>
-                ) : (
-                  <></>
-                )}
+              {/* Passengers */}
+              <div className="col-span-2 mt-2">
+                <p className="font-semibold text-blue-700">Passengers:</p>
+                <ul className="list-disc ml-6 mt-1 text-gray-600">
+                  {booking.passengers.map((p, i) => (
+                    <li key={i}>
+                      <b>Name:</b> {p.name}, <b>Age:</b> {p.age}
+                    </li>
+                  ))}
+                </ul>
               </div>
+
+              {booking.bookingStatus === "confirmed" && (
+                <p className="col-span-2">
+                  <b className="text-blue-700">Seats:</b> {booking.seats}
+                </p>
+              )}
+
+              <p>
+                <b className="text-blue-700">Booking Date:</b>{" "}
+                {booking.bookingDate.slice(0, 10)}
+              </p>
+              <p>
+                <b className="text-blue-700">Journey Date:</b>{" "}
+                {booking.journeyDate.slice(0, 10)}
+              </p>
+
+              <p>
+                <b className="text-blue-700">Journey Time:</b>{" "}
+                {booking.journeyTime}
+              </p>
+              <p>
+                <b className="text-blue-700">Total Price:</b>{" "}
+                {booking.totalPrice}
+              </p>
+
+              {/* Status */}
+              <p
+                className={`col-span-2 font-semibold ${
+                  booking.bookingStatus === "cancelled"
+                    ? "text-red-500"
+                    : "text-green-600"
+                }`}
+              >
+                <b>Status:</b> {booking.bookingStatus}
+              </p>
+
+              {/* Cancel Button */}
+              {booking.bookingStatus === "confirmed" && (
+                <div className="col-span-2 flex justify-end mt-3">
+                  <button
+                    className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition"
+                    onClick={() => cancelTicket(booking._id)}
+                  >
+                    Cancel Ticket
+                  </button>
+                </div>
+              )}
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </div>
   );

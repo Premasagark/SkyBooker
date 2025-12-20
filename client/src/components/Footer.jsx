@@ -101,7 +101,7 @@ const Footer = () => {
                     d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                   />
                 </svg>
-                <span>+91 98765 43210</span>
+                <span>+91 99995 99990</span>
               </div>
               <div className="flex items-start gap-3 text-slate-400 hover:text-indigo-400 transition-colors">
                 <svg
@@ -117,7 +117,7 @@ const Footer = () => {
                     d="m3.5 5.5 7.893 6.036a1 1 0 0 0 1.214 0L20.5 5.5M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"
                   />
                 </svg>
-                <span>hello@sbfly.com</span>
+                <span>SkyBooker@gmail.com</span>
               </div>
               <div className="flex items-start gap-3 text-slate-400 hover:text-indigo-400 transition-colors">
                 <svg

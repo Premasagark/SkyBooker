@@ -11,6 +11,7 @@ const REFRESH_TOKEN_EXPIRY = process.env.REFRESH_TOKEN_EXPIRY || '7d';
 
 const COOKIE_EXPIRY = parseInt(process.env.COOKIE_EXPIRY) || 7 * 24 * 60 * 60 * 1000; // ms
 const SECURE_FLAG = process.env.NODE_ENV === 'production';
+
 const COOKIE_OPTIONS = {
     httpOnly: true,
     secure: SECURE_FLAG, // secure only in production
@@ -111,6 +112,8 @@ const getMe = async (req, res) => {
     }
 
 }
+
+
 const refreshTokenController = async (req, res) => {
     const { refreshToken } = req.cookies ? req.cookies : {};
     if (!refreshToken) {
